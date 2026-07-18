@@ -1,0 +1,885 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Firebird veritabanı yönetim sistemi ile SQL diline giriş">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/tr-sql-firebird-janv-2006/firebird-icin-odbc-surucusunu-yukleme-ve-kullanma.html">
+      
+      
+        <link rel="prev" href="verilere-eszamanli-erisim-yonetimi.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. [Firebird] için ODBC sürücüsünü yükleme ve kullanma - Firebird veritabanı yönetim sistemi ile SQL diline giriş</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Firebird veritabanı yönetim sistemi ile SQL diline giriş";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-firebird-icin-odbc-surucusunu-yukleme-ve-kullanma" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Firebird veritabanı yönetim sistemi ile SQL diline giriş" class="md-header__button md-logo" aria-label="Firebird veritabanı yönetim sistemi ile SQL diline giriş" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Firebird veritabanı yönetim sistemi ile SQL diline giriş
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. [Firebird] için ODBC sürücüsünü yükleme ve kullanma
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Karanlık moda geç"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık moda geç" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Aydınlık moda geç"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık moda geç" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/tr-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Firebird veritabanı yönetim sistemi ile SQL diline giriş" class="md-nav__button md-logo" aria-label="Firebird veritabanı yönetim sistemi ile SQL diline giriş" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Firebird veritabanı yönetim sistemi ile SQL diline giriş
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/tr-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hoş geldiniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-egitimi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird Eğitimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-diline-giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SQL Diline Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-dilindeki-ifadeler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. SQL dilindeki ifadeler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tablolar-arasi-iliskiler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Tablolar arası ilişkiler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-dilinin-derinlemesine-incelenmesi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. SQL dilinin derinlemesine incelenmesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verilere-eszamanli-erisim-yonetimi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Verilere eşzamanlı erişim yönetimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [Firebird] için ODBC sürücüsünü yükleme ve kullanma
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="firebird-icin-odbc-surucusunu-yukleme-ve-kullanma.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [Firebird] için ODBC sürücüsünü yükleme ve kullanma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-surucuyu-yukleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Sürücüyü yükleme
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-odbc-kaynag-olusturma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. ODBC kaynağı oluşturma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-odbc-kaynagn-test-edin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3. ODBC kaynağını test edin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-microsoft-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4. Microsoft Query
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8-firebird-icin-odbc-surucusunu-yukleme-ve-kullanma">8. <span style="color: #365f91">[Firebird] için ODBC sürücüsünü yükleme ve kullanma</span></h1>
+<h2 id="81-surucuyu-yukleme">8.1. <span style="color: #4f81bd">Sürücüyü yükleme</span></h2>
+<p>Piyasada çok sayıda veritabanı bulunmaktadır. MS Windows altında veritabanlarına erişimi standartlaştırmak amacıyla Microsoft, ODBC (Open DataBase Connectivity) adlı bir arayüz geliştirmiştir. Bu katman, her bir veritabanının kendine özgü özelliklerini standart bir arayüz altında gizler. MS Windows altında, veritabanlarına erişimi kolaylaştıran çok sayıda ODBC sürücüsü bulunmaktadır. Örneğin, bir Windows XP makinesinde yüklü olan bazı ODBC sürücüleri şunlardır: </p>
+<p><img src="images/10000000000001D10000015EA41092C7.png" width="372" height="280" style="width:9.841cm;height:7.41cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001D10000015EA41092C7.png" /></p>
+<p>Bu sürücülere dayanan bir uygulama, yeniden yazmaya gerek kalmadan herhangi bir veritabanını kullanabilir. ODBC sürücüsü, uygulama ile SGBD arasında yer alır. Uygulama &lt;-&gt; ODBC sürücüsü arasındaki iletişim standarttır. SGBD sürücüsünden başka bir sürücüye geçildiğinde, yeni SGBD sürücüsünün ODBC sürücüsü yüklenir ve uygulama değişmeden kalır.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000489000000C4DC1F7C74.png" width="581" height="98" style="display:inline-block; margin:4px;width:15.36cm;height:2.593cm;" class="odt-zoomable" data-zoom-src="images/1000000000000489000000C4DC1F7C74.png" /></td></tr></table>
+
+<p>[Firebird] indirme sayfasındaki (<a href="firebird-egitimi.html#firebird"><u><span style="color: #0563c1">2.1.</span></u></a> paragraf) [firebird-odbc-provider] bağlantısı, ODBC sürücüsüne erişim sağlar. Bu sürücü kurulduktan sonra, kurulu ODBC sürücüleri listesinde görünür.</p>
+<h2 id="82-odbc-kaynag-olusturma">8.2. <span style="color: #4f81bd">ODBC kaynağı oluşturma</span></h2>
+<ul>
+  <li>[Démarrer -&gt; Paramètres -&gt; Outil de configuration -&gt; Outils d&#x27;administration -&gt; Sources de données ODBC] aracını başlatın:
+  </li>
+</ul>
+
+<p><img src="images/10000000000002300000004F5D5AC060.png" width="392" height="55" style="width:10.363cm;height:1.457cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002300000004F5D5AC060.png" /></p>
+<ul>
+  <li>Aşağıdaki pencere açılır:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001C9000000A624EE6794.png" width="320" height="116" style="width:8.456cm;height:3.062cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C9000000A624EE6794.png" /></p>
+<ul>
+  <li>[Add] adında yeni bir sistem veri kaynağı ekleyelim ([System DSN] paneli); bunu,<a href="firebird-egitimi.html#dbarticles"><u><span style="color: #0563c1"> 2.3</span></u></a>. paragrafta oluşturduğumuz Firebird veritabanı [dbarticles] ile ilişkilendireceğiz:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001C0000000908EA3F24F.png" width="314" height="101" style="width:8.299cm;height:2.667cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C0000000908EA3F24F.png" /></p>
+<ul>
+  <li>öncelikle kullanılacak ODBC sürücüsünü belirtmemiz gerekiyor. Yukarıda, Firebird sürücüsünü seçip [Terminer] komutunu veriyoruz. Ardından Firebird’ün ODBC sürücü sihirbazı devreye giriyor:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001680000015EDB63A521.png" width="252" height="245" style="width:6.664cm;height:6.477cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001680000015EDB63A521.png" /></p>
+<ul>
+  <li>Çeşitli alanları dolduruyoruz:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000166000000EB91DB777F.png" width="250" height="164" style="width:6.623cm;height:4.348cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000166000000EB91DB777F.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DSN [demo-odbc-firebird]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">kaynağın adı DSN (ODBC) - herhangi bir isim olabilir</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Database [D:\..\DBARTICLES.GDB]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">işlenecek Firebird veritabanının adı BD - ilgili .gbd dosyasını belirtmek için [Browse] kullanın. Burada,<a href="firebird-egitimi.html#dbarticles"><u><span style="color: #0563c1"> 8</span></u></a>. sayfada oluşturulan [dbarticles] makale veritabanını kullanıyoruz.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Database Account [SYSDBA]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Veritabanına bağlanmak için kullanılacak kimlik</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Password [masterkey]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">bu kullanıcı adıyla ilişkili şifre</div></td></tr></table>
+
+<p>[Test connection] düğmesi, girdiğimiz bilgilerin geçerliliğini kontrol etmemizi sağlar. Bu düğmeyi kullanmadan önce, SGBD ve [Firebird] komutlarını çalıştırın:</p>
+<p><img src="images/100000000000010E000000715EB8CF57.png" width="189" height="79" style="width:4.997cm;height:2.081cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000010E000000715EB8CF57.png" /></p>
+<ul>
+  <li>ODBC sihirbazını onaylayın; bunun için [OK] adımını gerektiği kadar tekrarlayın
+  </li>
+</ul>
+
+<p><span id="testersourceodbc" name="testersourceodbc" class="odt-bookmark-anchor"></span></p>
+<h2 id="83-odbc-kaynagn-test-edin">8.3. <span style="color: #4f81bd">ODBC kaynağını test edin</span></h2>
+<p>Bir kaynağın düzgün çalıştığını kontrol etmenin çeşitli yolları vardır ODBC. Burada Excel&#x27;i kullanacağız:</p>
+<p><img src="images/10000000000002FE0000011C4766F8B1.png" width="536" height="199" style="width:14.183cm;height:5.253cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002FE0000011C4766F8B1.png" /></p>
+<ul>
+  <li>Yukarıdaki [Données -&gt; Données externes -&gt; Créer une requête] seçeneğini kullanalım. Veri kaynağı tanımlama sihirbazının ilk penceresi açılır. [Bases de données] paneli, bilgisayarda şu anda tanımlanmış olan ODBC kaynaklarını listeler:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001C40000008759047E8D.png" width="362" height="108" style="width:9.569cm;height:2.854cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C40000008759047E8D.png" /></p>
+<ul>
+  <li>Az önce oluşturduğumuz ODBC [odbc-firebird-articles] kaynağını seçelim ve [OK] ile bir sonraki adıma geçelim:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001A8000000BBB5B02067.png" width="296" height="131" style="width:7.844cm;height:3.459cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A8000000BBB5B02067.png" /></p>
+<ul>
+  <li>Bu pencerede, ODBC kaynağında bulunan tablolar ve sütunlar listelenmektedir. Tablonun tamamını alalım:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001A1000000A4D05B6723.png" width="292" height="115" style="width:7.717cm;height:3.03cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A1000000A4D05B6723.png" /></p>
+<ul>
+  <li>[Suivant] ile bir sonraki adıma geçelim:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001A9000000A390F267F9.png" width="297" height="114" style="width:7.863cm;height:3.018cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A9000000A390F267F9.png" /></p>
+<ul>
+  <li>Bu adımda verileri filtreleyebiliriz. Burada herhangi bir filtreleme yapmadan bir sonraki adıma geçiyoruz:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001760000008A11A9838F.png" width="262" height="97" style="width:6.925cm;height:2.554cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001760000008A11A9838F.png" /></p>
+<ul>
+  <li>Bu adım, verileri sıralamamıza olanak tanır. Bunu yapmayacağız ve bir sonraki adıma geçelim:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001F10000009660A83120.png" width="347" height="105" style="width:9.193cm;height:2.773cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F10000009660A83120.png" /></p>
+<ul>
+  <li>Son adımda verilerle ne yapmak istediğimiz sorulur. Burada verileri Excel&#x27;e aktarıyoruz:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000174000000A73256E8B1.png" width="260" height="117" style="width:6.888cm;height:3.085cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000174000000A73256E8B1.png" /></p>
+<ul>
+  <li>Burada Excel, alınan verileri nereye yerleştirmek istediğimizi sorar. Verileri, A1 hücresinden başlayarak aktif sayfaya yerleştiririz. Veriler daha sonra Excel sayfasına aktarılır:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000163000000569C910E63.png" width="284" height="69" style="width:7.507cm;height:1.815cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000163000000569C910E63.png" /></p>
+<p>Bir kaynağın geçerliliğini test etmenin başka yolları da vardır: ODBC. Örneğin, [http://www.openoffice.org] adresinde bulunan ücretsiz OpenOffice paketini kullanabiliriz. İşte bir metin örneği: OpenOffice:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000194000000A116CB2AF7.png" width="283" height="112" style="display:inline-block; margin:4px;width:7.475cm;height:2.97cm;" class="odt-zoomable" data-zoom-src="images/1000000000000194000000A116CB2AF7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015400000082E88D5673.png" width="238" height="91" style="display:inline-block; margin:4px;width:6.297cm;height:2.402cm;" class="odt-zoomable" data-zoom-src="images/100000000000015400000082E88D5673.png" /></td></tr></table>
+
+<ul>
+  <li>OpenOffice penceresinin sol tarafındaki bir simge, veri kaynaklarına erişim sağlar. Ardından arayüz değişerek veri kaynaklarını yönetme alanı açılır:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000117000000D40479A691.png" width="195" height="148" style="width:5.154cm;height:3.923cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000117000000D40479A691.png" /></p>
+<ul>
+  <li>Önceden tanımlanmış bir veri kaynağı vardır: [Bibliography]. Veri kaynakları alanına sağ tıklayarak, [Gérer les sources de données] seçeneğiyle yeni bir veri kaynağı oluşturabiliriz:
+  </li>
+</ul>
+
+<p><img src="images/100000000000011F0000009AA3A7F501.png" width="200" height="107" style="width:5.304cm;height:2.843cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000011F0000009AA3A7F501.png" /></p>
+<ul>
+  <li>[Gestion des sources de données] sihirbazı, veri kaynakları oluşturmanıza olanak tanır. Veri kaynakları alanına sağ tıklayarak [Nouvelle source de données] seçeneğiyle yeni bir veri kaynağı oluşturabilirsiniz: 
+  </li>
+</ul>
+
+<p><img src="images/100000000000021400000095EE775B91.png" width="372" height="104" style="width:9.846cm;height:2.753cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000021400000095EE775B91.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Nom [odbc-firebird-articles]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">İstediğiniz herhangi bir ad. Burada ODBC adlı kaynağın adını kullandık</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Type de BD [odbc]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">OpenOffice, BD&#x27;i JDBC, ODBC aracılığıyla veya doğrudan (MySQL, Dbase, ...) yönetebilir. Örneğimiz için ODBC seçilmelidir.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>URL de la source de données
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Giriş alanının sağındaki düğme, makinenin ODBC kaynak listesine erişim sağlar. [odbc-firebird-articles] kaynağını seçiyoruz</div></td></tr></table>
+
+<ul>
+  <li>[ODBC] paneline geçip, bağlantı kurulacak kullanıcı kimliğini tanımlıyoruz:
+  </li>
+</ul>
+
+<p><img src="images/100000000000015200000063E39E08E9.png" width="270" height="79" style="width:7.149cm;height:2.099cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015200000063E39E08E9.png" /></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Nom d&#39;utilisateur [sysdba]
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ODBC kaynağının sahibi</div></td></tr></table>
+
+<ul>
+  <li>[Tables] paneline geçiyoruz. Şifre isteniyor. Burada şifre [masterkey]&#x27;tir:
+  </li>
+</ul>
+
+<p><img src="images/1000000000000219000000AE62FFF4E4.png" width="376" height="122" style="width:9.936cm;height:3.219cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000219000000AE62FFF4E4.png" /></p>
+<ul>
+  <li>[OK] komutunu giriyoruz. Ardından ODBC kaynağındaki tablo listesi görüntülenir:
+  </li>
+</ul>
+
+<p><img src="images/100000000000010D0000008F52BA0B8E.png" width="188" height="100" style="width:4.972cm;height:2.644cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000010D0000008F52BA0B8E.png" /></p>
+<ul>
+  <li>[OpenOffice] belgesinde gösterilecek tabloları tanımlayabiliriz. Burada [ARTICLES] tablosunu seçip [OK] komutunu giriyoruz. Veri kaynağının tanımı tamamlanmıştır. Ardından, aktif belgenin veri kaynakları listesinde görünür:
+  </li>
+</ul>
+
+<p><img src="images/100000000000029D000000E23B22A499.png" width="468" height="158" style="width:12.386cm;height:4.18cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000029D000000E23B22A499.png" /></p>
+<ul>
+  <li>Fareyi kullanarak yukarıdaki [ARTICLES] tablosunu [OpenOffice] metnine sürükleyebilirsiniz.
+  </li>
+</ul>
+
+<h2 id="84-microsoft-query">8.4. <span style="color: #4f81bd">Microsoft Query</span></h2>
+<p>MS Query, MS Office ile birlikte gelse de, bu programa her zaman bir bağlantı bulunmayabilir. Bu program, MS Office&#x27;in <em>Office</em> klasöründe <em>MSQRY32.EXE</em> adıyla bulunur. Örneğin, <em>&quot;C:\Program Files\Office 2000\Office\MSQRY32.EXE&quot;</em>. MS Query, ODBC sorguları kullanarak herhangi bir SQL veri kaynağını sorgulamaya olanak tanır. Bu sorgular grafiksel olarak oluşturulabilir veya klavyeyle doğrudan yazılabilir. Çoğu Windows veritabanı ODBC sürücüleri sağladığından, hepsi MS Query ile sorgulanabilir. MS Query başlatıldığında, aşağıdaki ekran görüntülenir:</p>
+<p><img src="images/10000000000001C70000006854343211.png" width="364" height="83" style="width:9.631cm;height:2.2cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C70000006854343211.png" /></p>
+<p>Öncelikle, sorgulanacak ODBC veri kaynağını belirlememiz gerekir. Bunun için şu seçeneği kullanırız: <em>Fichier/Nouvelle</em>:</p>
+<p><img src="images/10000000000001C7000000ED130998F5.png" width="364" height="190" style="width:9.631cm;height:5.02cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C7000000ED130998F5.png" /></p>
+<p>Daha önce oluşturduğumuz ODBC kaynağını kullanacağız. MS Query bize kaynağın yapısını gösterir:</p>
+<p><img src="images/10000000000001EE000001324CD8E8A3.png" width="347" height="215" style="width:9.19cm;height:5.69cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EE000001324CD8E8A3.png" /></p>
+<p>[Annuler] düğmesini kullanıyoruz, çünkü SQL dilini biliyorsak önerilen sihirbaz pek işe yaramaz. [Fichier / Exécuter SQL] seçeneği ile seçilen ODBC kaynağı üzerinde SQL sorguları oluşturabiliriz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000AD000000A9FCF375CC.png" width="138" height="135" style="display:inline-block; margin:4px;width:3.66cm;height:3.581cm;" class="odt-zoomable" data-zoom-src="images/10000000000000AD000000A9FCF375CC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016100000145581A5704.png" width="282" height="260" style="display:inline-block; margin:4px;width:7.47cm;height:6.879cm;" class="odt-zoomable" data-zoom-src="images/100000000000016100000145581A5704.png" /></td></tr></table>
+
+<p>Yine ODBC kaynağını seçmemiz gerekiyor:</p>
+<p><img src="images/10000000000001C5000000994E49CD26.png" width="362" height="122" style="width:9.59cm;height:3.24cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001C5000000994E49CD26.png" /></p>
+<p>ODBC kaynağı seçildikten sonra, bu kaynak üzerinde SQL komutları verilebilir:</p>
+<p><img src="images/100000000000015F0000011233BE3562.png" width="281" height="219" style="width:7.43cm;height:5.8cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000015F0000011233BE3562.png" /></p>
+<p>Şu sonucu elde ederiz:</p>
+<p><img src="images/10000000000001570000012E8FF0D252.png" width="274" height="242" style="width:7.26cm;height:6.391cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001570000012E8FF0D252.png" /></p>
+<p>Okuyucunun, Firebird veritabanı DBBIBLIO ile bir ODBC kaynağı oluşturması ve önceki örnekleri tekrar denemesi önerilir.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        <strong>Serge Tahé</strong> tarafından yazılan bu kurs-eğitim kılavuzu,
+        <em>Creative Commons Atıf – Ticari Olmayan Kullanım –
+        Aynı Lisansla Paylaş 3.0 Değiştirilmemiş</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

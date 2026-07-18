@@ -1,0 +1,1126 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Firebird veritabanı yönetim sistemi ile SQL diline giriş">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/tr-sql-firebird-janv-2006/verilere-eszamanli-erisim-yonetimi.html">
+      
+      
+        <link rel="prev" href="sql-dilinin-derinlemesine-incelenmesi.html">
+      
+      
+        <link rel="next" href="firebird-icin-odbc-surucusunu-yukleme-ve-kullanma.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>7. Verilere eşzamanlı erişim yönetimi - Firebird veritabanı yönetim sistemi ile SQL diline giriş</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Firebird veritabanı yönetim sistemi ile SQL diline giriş";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-verilere-eszamanl-erisim-yonetimi" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Firebird veritabanı yönetim sistemi ile SQL diline giriş" class="md-header__button md-logo" aria-label="Firebird veritabanı yönetim sistemi ile SQL diline giriş" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Firebird veritabanı yönetim sistemi ile SQL diline giriş
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Verilere eşzamanlı erişim yönetimi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Karanlık moda geç"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık moda geç" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Aydınlık moda geç"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık moda geç" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/tr-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Firebird veritabanı yönetim sistemi ile SQL diline giriş" class="md-nav__button md-logo" aria-label="Firebird veritabanı yönetim sistemi ile SQL diline giriş" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Firebird veritabanı yönetim sistemi ile SQL diline giriş
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/tr-sql-firebird-janv-2006" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hoş geldiniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-egitimi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Firebird Eğitimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-diline-giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. SQL Diline Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-dilindeki-ifadeler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. SQL dilindeki ifadeler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tablolar-arasi-iliskiler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Tablolar arası ilişkiler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sql-dilinin-derinlemesine-incelenmesi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. SQL dilinin derinlemesine incelenmesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Verilere eşzamanlı erişim yönetimi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="verilere-eszamanli-erisim-yonetimi.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Verilere eşzamanlı erişim yönetimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#71-firebird-kullanclarnn-olusturulmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Firebird kullanıcılarının oluşturulması
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-kullanclara-erisim-haklar-verme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Kullanıcılara erişim hakları verme
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-islemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. İşlemler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3. İşlemler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#731-szdrmazlk-duzeyleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.1. Sızdırmazlık Düzeyleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#732-anlk-goruntu-modu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2. Anlık görüntü modu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3.2. Anlık görüntü modu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#7321-tutarl-okuma-ilkesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.1. Tutarlı okuma ilkesi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7322-ayn-veritaban-nesnesinin-iki-islem-tarafndan-eszamanl-olarak-degistirilmesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.2. Aynı veritabanı nesnesinin iki işlem tarafından eşzamanlı olarak değiştirilmesi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7323-tekrarlanabilir-okuma-modu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.2.3. Tekrarlanabilir Okuma Modu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#733-committed-read-modu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3.3. Committed Read modu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="firebird-icin-odbc-surucusunu-yukleme-ve-kullanma.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. [Firebird] için ODBC sürücüsünü yükleme ve kullanma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-verilere-eszamanl-erisim-yonetimi">7. <span style="color: #365f91">Verilere eşzamanlı erişim yönetimi</span></h1>
+<p>Şimdiye kadar sadece bizim kullandığımız tablolar kullandık. Pratikte, çok kullanıcılı bir makinede veriler çoğunlukla farklı kullanıcılar arasında paylaşılır. Bu durumda şu soru ortaya çıkar: Hangi kullanıcı hangi tabloyu hangi şekilde (görüntüleme, ekleme, silme, değiştirme, ...) kullanabilir?</p>
+<h2 id="71-firebird-kullanclarnn-olusturulmas">7.1. <span style="color: #4f81bd">Firebird kullanıcılarının oluşturulması</span></h2>
+<p>IB-Expert ile çalışırken, SYSDBA kullanıcısı olarak oturum açtık. Bu bilgiyi, SGBD&#x27;e açık olan bağlantının özelliklerinde bulabiliriz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015C0000019296125B1C.png" width="279" height="322" style="display:inline-block; margin:4px;width:7.37cm;height:8.511cm;" class="odt-zoomable" data-zoom-src="images/100000000000015C0000019296125B1C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000A7423AE975.png" width="186" height="133" style="display:inline-block; margin:4px;width:4.93cm;height:3.53cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000A7423AE975.png" /></td></tr></table>
+
+<p>Sağ tarafta, oturum açan kullanıcının [SYSDBA] olduğu görülüyor. Görünmeyen şey ise şifresi olan [masterkey]&#x27;tir. [SYSDBA], Firebird&#x27;ün özel bir kullanıcısıdır: SGBD tarafından yönetilen tüm nesneler üzerinde tam yetkiye sahiptir. IBExpert ile [Tools / User Manager] seçeneğini kullanarak veya aşağıdaki simgeyi kullanarak yeni kullanıcılar oluşturulabilir:</p>
+<p><img src="images/100000000000008A0000005D9B410705.png" width="110" height="74" style="width:2.919cm;height:1.97cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000008A0000005D9B410705.png" /></p>
+<p>Kullanıcı yönetimi penceresi açılır:</p>
+<p><img src="images/1000000000000207000000E8DB4E2E45.png" width="415" height="186" style="width:10.991cm;height:4.911cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000207000000E8DB4E2E45.png" /></p>
+<p>[Add] düğmesi, yeni kullanıcılar oluşturmaya olanak tanır:</p>
+<p><img src="images/10000000000000B700000085F8583085.png" width="146" height="107" style="width:3.87cm;height:2.82cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000B700000085F8583085.png" /></p>
+<p>Şu kullanıcıları oluşturalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>ad</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>şifre</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ADMIN1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">admin1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ADMIN2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">admin2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SELECT1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">select1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SELECT2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">select2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UPDATE1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">update1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UPDATE2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">update2</div></td></tr></table>
+
+<h2 id="72-kullanclara-erisim-haklar-verme">7.2. <span style="color: #4f81bd">Kullanıcılara erişim hakları verme</span></h2>
+<p>Bir veritabanı, onu oluşturan kişiye aittir. Şimdiye kadar oluşturduğumuz veritabanları [SYSDBA] kullanıcısına aitti. Haklar kavramını açıklamak için, [ADMIN1, admin1] kimliği altında yeni bir veritabanı oluşturalım (Database / Create Database):</p>
+<p><img src="images/10000000000001F500000145D25B9213.png" width="401" height="260" style="width:10.599cm;height:6.879cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F500000145D25B9213.png" /></p>
+<p>ve bunu DBACCES (ADMIN1) takma adıyla kaydedelim. Takma ad kullanımı, aynı veritabanına farklı kimlikler atayarak bağlantı açmaya olanak tanır; bu da IBExpert veritabanı gezgininde bu bağlantıları daha kolay tespit etmeyi sağlar:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000000E133233BDB.png" width="388" height="180" style="display:inline-block; margin:4px;width:10.269cm;height:4.761cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000000E133233BDB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D5000000F56D3B7495.png" width="170" height="196" style="display:inline-block; margin:4px;width:4.51cm;height:5.189cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D5000000F56D3B7495.png" /></td></tr></table>
+
+<p>Şimdi şu iki tabloyu oluşturalım: TA ve TB:</p>
+<p><strong>TA tablosu</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000116000000341E315274.png" width="222" height="42" style="display:inline-block; margin:4px;width:5.881cm;height:1.101cm;" class="odt-zoomable" data-zoom-src="images/1000000000000116000000341E315274.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000057000000463EF052AB.png" width="70" height="56" style="display:inline-block; margin:4px;width:1.84cm;height:1.48cm;" class="odt-zoomable" data-zoom-src="images/1000000000000057000000463EF052AB.png" /></td></tr></table>
+
+<p><strong>TB tablosu</strong></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001170000003589A1C09D.png" width="223" height="42" style="display:inline-block; margin:4px;width:5.911cm;height:1.12cm;" class="odt-zoomable" data-zoom-src="images/10000000000001170000003589A1C09D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006100000047EE0118EB.png" width="77" height="57" style="display:inline-block; margin:4px;width:2.05cm;height:1.499cm;" class="odt-zoomable" data-zoom-src="images/100000000000006100000047EE0118EB.png" /></td></tr></table>
+
+<p>Bu tablolar arasında herhangi bir bağlantı yoktur.</p>
+<p>IB-Expert ile, [DBACCES] veritabanına ikinci bir bağlantı oluşturalım; bu sefer [ADMIN2 / admin2] adıyla. Bunun için [Database / Register Database] seçeneğini kullanıyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000130000000D5CA65170A.png" width="243" height="170" style="display:inline-block; margin:4px;width:6.429cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/1000000000000130000000D5CA65170A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D100000105AF51EAFC.png" width="167" height="209" style="display:inline-block; margin:4px;width:4.42cm;height:5.519cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D100000105AF51EAFC.png" /></td></tr></table>
+
+<p>DBACCES (ADMIN2) dosyasına gidelim ve SQL düzenleyicisini açalım (Shift + F12):</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028D000000C7A41D8116.png" width="327" height="100" style="display:inline-block; margin:4px;width:8.64cm;height:2.633cm;" class="odt-zoomable" data-zoom-src="images/100000000000028D000000C7A41D8116.png" /></td></tr></table>
+
+<p>Aynı [DBACCES] veritabanında çeşitli bağlantılar kullanma fırsatımız olacak. Her biri için bir SQL düzenleyicimiz olacak. [1]&#x27;te, SQL düzenleyicisi, bağlı veritabanının takma adını gösterir. Bu bilgiyi kullanarak hangi SQL düzenleyicisinde olduğunuzu öğrenebilirsiniz. Bu önemli olacaktır, çünkü veritabanındaki nesneler üzerinde aynı erişim haklarına sahip olmayan bağlantılar oluşturacağız.</p>
+<p>TA tablosunun içeriğini sorgulayalım:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Aşağıdaki hata mesajını alıyoruz:</p>
+<p><img src="images/100000000000017A0000008A0E627BB5.png" width="302" height="110" style="width:7.999cm;height:2.919cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017A0000008A0E627BB5.png" /></p>
+<p>Bu ne anlama geliyor? [DBACCESS] veritabanı, [ADMIN1] kullanıcısı tarafından oluşturulmuştur ve dolayısıyla bu kullanıcıya aittir. Bu veritabanındaki çeşitli nesnelere yalnızca bu kullanıcı erişebilir. SQL GRANT komutuyla diğer kullanıcılara erişim hakları verebilir. Bu komutun çeşitli sözdizimleri vardır. Bunlardan biri şöyledir:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>GRANT </b><i>ayrıcalık1, ayrıcalık2, ...</i>| <b>ALL PRIVILEGES</b></div><div style="margin:0 0 0.5em 0"><b>ON </b><i>table/vue</i></div><div style="margin:0 0 0.5em 0"><b>TO </b><i>kullanıcı1, kullanıcı2, ...</i>| <b>PUBLIC</b></div><div style="margin:0 0 0.5em 0"><b>[ WITH GRANT OPTION ]</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>action
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>privilègei</i> erişim ayrıcalıklarını veya tüm ayrıcalıkları (<b>ALL PRIVILEGES</b>) <i>table </i>veya <i>vue </i>üzerinde <i>utilisateuri</i> kullanıcılarına veya tüm kullanıcılara ( <b>PUBLIC </b>). <b>WITH, GRANT ve OPTION </b>maddeleri, bu ayrıcalıkları alan kullanıcıların bunları başka kullanıcılara devretmelerine olanak tanır.</div></td></tr></table>
+
+<p>Verilebilecek <em>privilègei</em> ayrıcalıkları arasında şunlar bulunmaktadır:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DELETE
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">tablo veya görünüm üzerinde DELETE komutunu kullanma hakkı.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>INSERT
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">tablo veya görünüm üzerinde INSERT komutunu kullanma hakkı</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">tablo veya görünüm üzerinde SELECT komutunu kullanma hakkı</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">UPDATE</span>
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">tablo veya görünüm üzerinde UPDATE komutunu kullanma hakkı. Bu hak, şu sözdizimi kullanılarak belirli sütunlarla sınırlandırılabilir: GRANT güncelle <b>( col1, col2, ...) ON tablo/görünüm TO kullanıcı1, kullanıcı2, ...| PUBLIC [ WITH GRANT OPTION ]</b></div></td></tr></table>
+
+<p>[ADMIN2] kullanıcıya SELECT hakkını TA tablosu üzerinde verelim. Bu izni yalnızca tablonun sahibi verebilir, c.a.d. Burada [ADMIN1]. DBACCES (ADMIN1) bağlantısına gidelim ve yeni bir düzenleyici açalım: SQL (Shift+F12):</p>
+<p><img src="images/10000000000000EB00000065E195ADF8.png" width="188" height="81" style="width:4.971cm;height:2.14cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EB00000065E195ADF8.png" /></p>
+<p>Ardından, SQL düzenleyicisinden diğerine geçeceğiz. Karışıklığı önlemek için menüdeki [Windows] seçeneğini kullanabiliriz:</p>
+<p><img src="images/10000000000001240000010D5AB6B6A2.png" width="234" height="215" style="width:6.181cm;height:5.69cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001240000010D5AB6B6A2.png" /></p>
+<p>Yukarıda, her biri belirli bir kullanıcıyla ilişkili iki düzenleyici SQL görülüyor. SQL (ADMIN1) düzenleyicisine geri dönelim ve şu komutu verelim:</p>
+<p><img src="images/100000000000014E0000006B06009F91.png" width="267" height="85" style="width:7.07cm;height:2.26cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014E0000006B06009F91.png" /></p>
+<p>Ardından bunu bir COMMIT komutuyla onaylayalım:</p>
+<p><img src="images/10000000000000ED0000006BF244E376.png" width="190" height="85" style="width:5.02cm;height:2.26cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000ED0000006BF244E376.png" /></p>
+<p>Bunu yaptıktan sonra, ADMIN2 kullanıcı editörüne geçip, başarısız olan SELECT komutunu yeniden çalıştıralım:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Aşağıdaki hata mesajını alıyoruz:</p>
+<p><img src="images/100000000000017A0000008A0E627BB5.png" width="302" height="110" style="width:7.999cm;height:2.919cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000017A0000008A0E627BB5.png" /></p>
+<p>[ADMIN2] kullanıcısı, [TA] tablosunu görüntüleme hakkına hâlâ sahip değil. Aslında, bir kullanıcının izinleri oturum açtığı anda yükleniyor gibi görünüyor. Bu durumda [ADMIN2], oturum açtığı andaki izinlere, yani hiçbir izne sahip olmaya devam eder. Bunu kontrol edelim. [ADMIN2] kullanıcısının oturumunu kapatalım:</p>
+<ul>
+  <li>bağlantısına gidin
+  </li>
+  <li>bağlantıya sağ tıklayıp [Deconnect from database] seçeneğini seçerek veya (Shift + Ctrl + D) tuşlarına basarak oturumu kapatın
+  </li>
+</ul>
+
+<p><img src="images/1000000000000177000000EF979F69FC.png" width="300" height="191" style="width:7.939cm;height:5.061cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000177000000EF979F69FC.png" /></p>
+<p>Bir pencere [COMMIT] bilgisini isterse, [COMMIT] değerini girin. Ardından, yukarıdaki [Reconnect] seçeneğini kullanarak [ADMIN2] kullanıcısını yeniden bağlayalım. Bu işlem tamamlandıktan sonra, SQL (ADMIN2) düzenleyicisine geri dönelim ve başarısız olan SELECT isteğini yeniden çalıştıralım:</p>
+<p><img src="images/10000000000000E700000069D967D2BE.png" width="185" height="84" style="width:4.89cm;height:2.221cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E700000069D967D2BE.png" /></p>
+<p>Böylece şu sonucu elde ederiz:</p>
+<p><img src="images/10000000000000E6000000AF1DF2E5CA.png" width="184" height="140" style="width:4.87cm;height:3.701cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000E6000000AF1DF2E5CA.png" /></p>
+<p>Bu sefer ADMIN2, sahibi ADMIN1 tarafından kendisine verilen SELECT hakkı sayesinde TA tablosuna erişebilir. Normalde sahip olduğu tek izin budur. Bunu kontrol edelim. Hala SQL (ADMIN2) düzenleyicisinde:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006D725B9F46.png" width="189" height="87" style="display:inline-block; margin:4px;width:5.001cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006D725B9F46.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017A00000086FF19D22D.png" width="302" height="107" style="display:inline-block; margin:4px;width:7.999cm;height:2.84cm;" class="odt-zoomable" data-zoom-src="images/100000000000017A00000086FF19D22D.png" /></td></tr></table>
+
+<p>Sağdaki ekran, ADMIN2&#x27;in TA tablosunda DELETE hakkına sahip olmadığını gösteriyor.</p>
+<p>SQL (ADMIN1) düzenleyicisine geri dönüp ADMIN2 kullanıcısına daha fazla yetki verelim. Sırasıyla aşağıdaki iki komutu giriyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001D70000006B98218311.png" width="333" height="76" style="display:inline-block; margin:4px;width:8.804cm;height:1.998cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D70000006B98218311.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006B3C15F66D.png" width="235" height="107" style="display:inline-block; margin:4px;width:6.218cm;height:2.831cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006B3C15F66D.png" /></td></tr></table>
+
+<ul>
+  <li>İlk komut, ADMIN2 kullanıcısına [TA] tablosuna tüm erişim haklarını verir ve ayrıca bu kullanıcıya haklar verme yetkisi de tanır (WITH GRANT OPTION)
+  </li>
+  <li>ikinci komut, bir öncekini onaylar
+  </li>
+</ul>
+
+<p>Bu işlem tamamlandıktan sonra, daha önce yaptığımız gibi [ADMIN2] kullanıcısının bağlantısını yenileyelim (Bağlantıyı Kes / Yeniden Bağlan), ardından SQL (ADMIN2) düzenleyicisinde aşağıdaki komutları girelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006DFFEDAC8B.png" width="188" height="87" style="display:inline-block; margin:4px;width:4.971cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006DFFEDAC8B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000697AB655A5.png" width="189" height="84" style="display:inline-block; margin:4px;width:5.001cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000697AB655A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000994A786CC8.png" width="186" height="122" style="display:inline-block; margin:4px;width:4.93cm;height:3.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000994A786CC8.png" /></td></tr></table>
+
+<p>ADMIN2 komutu, TA tablosundaki tüm satırları silmiştir. ROLLBACK komutuyla bu silme işlemini geri alalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EF0000006BC3984876.png" width="191" height="85" style="display:inline-block; margin:4px;width:5.061cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF0000006BC3984876.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000697AB655A5.png" width="189" height="84" style="display:inline-block; margin:4px;width:5.001cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000697AB655A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B610B6EC33.png" width="188" height="146" style="display:inline-block; margin:4px;width:4.971cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B610B6EC33.png" /></td></tr></table>
+
+<p>ADMIN2 komutunun da TA tablosu üzerinde haklar verebildiğini kontrol edelim.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001110000006C56EF1671.png" width="218" height="87" style="display:inline-block; margin:4px;width:5.78cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000001110000006C56EF1671.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA000000686EB7E2EF.png" width="187" height="83" style="display:inline-block; margin:4px;width:4.949cm;height:2.2cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA000000686EB7E2EF.png" /></td></tr></table>
+
+<p>Şimdi, daha önce oluşturulan kullanıcılardan biri olan [SELECT1 / select1] adıyla [DBACCES] veritabanına (Veritabanı / Veritabanını kaydet) bir bağlantı açalım ve ardından [Database Explorer]&#x27;te oluşturulan bağlantıya çift tıklayalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000133000000D223426DC5.png" width="246" height="168" style="display:inline-block; margin:4px;width:6.5cm;height:4.45cm;" class="odt-zoomable" data-zoom-src="images/1000000000000133000000D223426DC5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D4000001192235BA8D.png" width="170" height="225" style="display:inline-block; margin:4px;width:4.491cm;height:5.95cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D4000001192235BA8D.png" /></td></tr></table>
+
+<p>Bu yeni bağlantıya geçelim ve yeni bir SQL düzenleyicisi açalım (Shift + F12), ardından aşağıdaki komutları girelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F100000069043A88B0.png" width="193" height="84" style="display:inline-block; margin:4px;width:5.099cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F100000069043A88B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EF000000B4D9E3CC82.png" width="191" height="144" style="display:inline-block; margin:4px;width:5.061cm;height:3.81cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EF000000B4D9E3CC82.png" /></td></tr></table>
+
+<p>SELECT1 kullanıcısı, SELECT tablosunda TA hakkına sahiptir. Bu hakkı SELECT2 kullanıcısına devredebilir mi?</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015B000000D4F9E9E162.png" width="277" height="170" style="display:inline-block; margin:4px;width:7.34cm;height:4.491cm;" class="odt-zoomable" data-zoom-src="images/100000000000015B000000D4F9E9E162.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>İşlem, SELECT1 kullanıcısının, ADMIN2 kullanıcısından aldığı SELECT hakkını devretme yetkisini almamış olması nedeniyle başarısız oldu. Bunun içinADMIN2 kullanıcısının, SQL GRANT&#x27;teki siparişinde WITH, GRANT ve OPTION maddelerini kullanmaktadır. Aktarım kuralları basittir:</p>
+<ul>
+  <li>bir kullanıcı yalnızca aldığı hakları iletebilir, daha fazlasını değil
+  </li>
+  <li>bu hakları ancak [WITH GRANT OPTION] ayrıcalığıyla almışsa aktarabilir
+  </li>
+</ul>
+
+<p>Verilen bir hak, REVOKE komutuyla geri alınabilir:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>REVOKE </b><i>ayrıcalık1, ayrıcalık2, ...</i>| <b>ALL PRIVILEGES</b></div><div style="margin:0 0 0.5em 0"><b>ON </b><i>table/vue</i></div><div style="margin:0 0 0.5em 0"><b>FROM </b><i>kullanıcı1, kullanıcı2, ...</i>| <b>PUBLIC</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>action
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>privilègei</i> erişim ayrıcalıklarını veya tüm ayrıcalıkları (<b>ALL PRIVILEGES</b>) <i>table </i>veya <i>vue </i>üzerindeki erişim ayrıcalıklarını <i>utilisateuri</i> kullanıcılarından veya tüm kullanıcılardan ( <b>PUBLIC </b>).</div></td></tr></table>
+
+<p>Hadi deneyelim. ADMIN2&#x27;in SQL düzenleyicisine geri dönelim ve SELECT1 kullanıcısına verdiğimiz SELECT hakkını kaldıralım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001540000006EF0F0061B.png" width="272" height="88" style="display:inline-block; margin:4px;width:7.2cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000001540000006EF0F0061B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006E2B2FA137.png" width="188" height="88" style="display:inline-block; margin:4px;width:4.971cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006E2B2FA137.png" /></td></tr></table>
+
+<p>SELECT1 kullanıcısının bağlantısını kesip yeniden bağlayalım. Ardından SQL (SELECT1) düzenleyicisinde TA tablosunun içeriğini sorgulayalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE0000006C5C307E03.png" width="190" height="87" style="display:inline-block; margin:4px;width:5.039cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000006C5C307E03.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017B0000008878D48374.png" width="303" height="109" style="display:inline-block; margin:4px;width:8.02cm;height:2.88cm;" class="odt-zoomable" data-zoom-src="images/100000000000017B0000008878D48374.png" /></td></tr></table>
+
+<p>SELECT1 kullanıcısı, TA tablosuna ilişkin okuma hakkını gerçekten kaybetmiştir. Bu hakkın kendisine ADMIN2 tarafından verildiği ve ADMIN2 tarafından kaldırıldığı unutulmamalıdır. ADMIN1 bu hakkı geri almaya çalışırsa herhangi bir hata bildirilmez, ancak daha sonra SELECT1&#x27;in SELECT hakkını koruduğu görülebilir.</p>
+<p>Bir hak, şu sözdizimi kullanılarak herkese verilebilir: GRANT hak(lar) ON tablo / görünüm TO <strong>PUBLIC</strong>. Örneğin, TA tablosu üzerindeki SELECT hakkını herkese verelim. Bunu yapmak için ADMIN1 veya ADMIN2 kullanılabilir. ADMIN2&#x27;i kullanıyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010B000000695980CEF6.png" width="214" height="84" style="display:inline-block; margin:4px;width:5.65cm;height:2.221cm;" class="odt-zoomable" data-zoom-src="images/100000000000010B000000695980CEF6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000006F8F6016BF.png" width="186" height="89" style="display:inline-block; margin:4px;width:4.911cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000006F8F6016BF.png" /></td></tr></table>
+
+<p>USER1 / user1 kullanıcısıyla veritabanına bir bağlantı oluşturalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012D000000D941A6E79B.png" width="241" height="173" style="display:inline-block; margin:4px;width:6.369cm;height:4.59cm;" class="odt-zoomable" data-zoom-src="images/100000000000012D000000D941A6E79B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000DA00000098652A73B2.png" width="174" height="122" style="display:inline-block; margin:4px;width:4.611cm;height:3.221cm;" class="odt-zoomable" data-zoom-src="images/10000000000000DA00000098652A73B2.png" /></td></tr></table>
+
+<p>DBACCES (USER1) bağlantısıyla yeni bir SQL düzenleyicisi açalım (Shift + F12) ve aşağıdaki komutları girelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E60000006B00BEEFFE.png" width="184" height="85" style="display:inline-block; margin:4px;width:4.87cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E60000006B00BEEFFE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E1000000B78A269E42.png" width="180" height="146" style="display:inline-block; margin:4px;width:4.761cm;height:3.87cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E1000000B78A269E42.png" /></td></tr></table>
+
+<p>USER1 kullanıcısı, TA tablosunda SELECT hakkına sahiptir.</p>
+<h2 id="73-islemler">7.3. <span style="color: #4f81bd">İşlemler</span></h2>
+<h3 id="731-szdrmazlk-duzeyleri">7.3.1. <span style="color: #4f81bd">Sızdırmazlık Düzeyleri</span></h3>
+<p>Şimdi, veritabanındaki nesnelere erişim hakları konusunu bir kenara bırakıp, bu nesnelere eşzamanlı erişim konusunu ele alalım. Veritabanındaki bir nesneye (örneğin bir tabloya) yeterli erişim haklarına sahip iki kullanıcı, bu nesneyi aynı anda kullanmak istiyor. Ne olur?</p>
+<p>Her kullanıcı bir işlem içinde çalışır. Bir işlem, &quot;atomik&quot; bir şekilde yürütülen SQL komut dizisidir: </p>
+<ul>
+  <li>ya tüm işlemler başarılı olur
+  </li>
+  <li>ya da bunlardan biri başarısız olursa, ondan önceki tüm işlemler iptal edilir
+  </li>
+</ul>
+
+<p>Sonuç olarak, bir işlemin içindeki işlemler ya tümüyle başarıyla uygulanır ya da hiçbiri uygulanmaz. Kullanıcı işlemin kontrolünü elinde tuttuğunda (bu belgenin tamamında olduğu gibi), bir COMMIT komutuyla işlemi onaylar veya bir ROLLBACK komutuyla iptal eder.</p>
+<p>Her kullanıcı kendisine ait bir işlem içinde çalışır. Farklı kullanıcılar arasında genellikle dört farklı yalıtım düzeyi ayırt edilir:</p>
+<ul>
+  <li>Uncommitted Read
+  </li>
+  <li>Onaylanmış Okuma
+  </li>
+  <li>Tekrarlanabilir Okuma
+  </li>
+  <li>Serileştirilebilir
+  </li>
+</ul>
+
+<p><strong>Onaylanmamış Okuma</strong></p>
+<p>Bu yalıtım modu &quot;Dirty Read&quot; olarak da adlandırılır. İşte bu modda neler olabileceğine dair bir örnek:</p>
+<ol>
+  <li>U1 adlı bir kullanıcı, T tablosu üzerinde bir işlem başlatır
+  </li>
+  <li>U2 adlı bir kullanıcı aynı T tablosu üzerinde bir işlem başlatır
+  </li>
+  <li>U1 adlı kullanıcı, T tablosundaki satırları değiştirir ancak henüz onaylamaz
+  </li>
+  <li>U2 kullanıcısı bu değişiklikleri &quot;görür&quot; ve gördüklerine dayanarak kararlar alır
+  </li>
+  <li>kullanıcı, ROLLBACK ile işlemini iptal eder
+  </li>
+</ol>
+
+<ol>
+<li>adımda, U2 kullanıcısının, daha sonra yanlış olduğu ortaya çıkacak verilere dayanarak bir karar verdiği görülmektedir.</li>
+</ol>
+<p><strong>Committed Read</strong></p>
+<p>Bu izolasyon modu, önceki sorunu önler. Bu modda, 4. adımdaki U2 kullanıcısı, U1 kullanıcısının T tablosunda yaptığı değişiklikleri &quot;görmeyecektir&quot;. Bu değişiklikleri ancak U1 kullanıcısı işlemini tamamladıktan sonra görebilir.</p>
+<p>&quot;Unrepeatable Read&quot; olarak da adlandırılan bu modda, aşağıdaki durumlarla karşılaşılabilir:</p>
+<ol>
+  <li>U1 adlı bir kullanıcı, T tablosu üzerinde bir işlem başlatır
+  </li>
+  <li>U2 adlı bir kullanıcı aynı T tablosunda bir işlem başlatır
+  </li>
+  <li>U2 kullanıcısı, belirli bir koşulu karşılayan T tablosundaki satırların C sütunundaki ortalamayı hesaplamak için bir SELECT işlemi gerçekleştirir
+  </li>
+  <li>U1 kullanıcısı, T tablosunun C sütunundaki bazı değerleri değiştirir (UPDATE) ve bunları onaylar (COMMIT)
+  </li>
+  <li>U2 kullanıcısı, 3. adımdaki ile aynı SELECT işlemini tekrar gerçekleştirir. U1 tarafından yapılan değişiklikler nedeniyle C sütununun ortalamasının değiştiğini fark edecektir.
+  </li>
+</ol>
+
+<p>Şimdi U2 kullanıcısı, yalnızca U1 tarafından &quot;onaylanan&quot; değişiklikleri görebilir. Ancak aynı işlem içinde kalırken, 3 ve 5 numaralı iki özdeş işlem farklı sonuçlar verir. &quot;Unrepeatable Read&quot; terimi bu durumu ifade eder. Bu, T tablosunun sabit bir görüntüsüne sahip olmak isteyen biri için can sıkıcı bir durumdur.</p>
+<p><strong>Tekrarlanabilir Okuma</strong></p>
+<p>Bu izolasyon modunda, bir kullanıcı aynı işlem içinde kaldığı sürece veritabanından yaptığı okumalarda aynı sonuçları alacağı garanti edilir. Kullanıcı, diğer işlemler tarafından yapılan değişikliklerin (onaylanmış olsalar bile) asla yansıtılmadığı bir anlık görüntü üzerinde çalışır. Bu değişiklikleri ancak kendisi COMMIT veya ROLLBACK komutuyla işlemini tamamladığında görebilir.</p>
+<p>Ancak bu izolasyon modu henüz mükemmel değildir. Yukarıdaki 3. işlemden sonra, U2 kullanıcısı tarafından sorgulanan satırlar kilitlenir. 4. işlem sırasında, U1 kullanıcısı bu satırların C sütunundaki değerleri (UPDATE) değiştiremez. Ancak yeni satırlar ekleyebilir (INSERT). Eklenen satırlardan bazıları 3. adımda test edilen koşulu karşılıyorsa, 5. işlemde eklenen satırlar nedeniyle 3. adımda bulunan ortalamadan farklı bir ortalama elde edilecektir.</p>
+<p>Bu yeni sorunu çözmek için &quot;Serializable&quot; izolasyon moduna geçmek gerekir.</p>
+<p><strong>Serializable</strong></p>
+<p>Bu izolasyon modunda, işlemler birbirinden tamamen yalıtılmıştır. Bu mod, eşzamanlı olarak yürütülen iki işlemin sonucunun, sırayla gerçekleştirilmiş olsaydı elde edilecek sonuçla aynı olmasını garanti eder. Bu sonuca ulaşmak için, U1 kullanıcısının, U1 kullanıcısının SELECT işleminin sonucunu değiştirecek satırlar eklemek istediği 4. işlem sırasında, bu işlem engellenecektir. Bir hata mesajı, eklemenin mümkün olmadığını bildirecektir. U2 kullanıcısı işlemini onayladığında ekleme mümkün hale gelecektir.</p>
+<p>Dört işlem yalıtım seviyesi SQL, tüm SGBD&#x27;lerde mevcut değildir. Firebird aşağıdaki yalıtım seviyelerini sunar:</p>
+<ul>
+  <li><b>snapshot</b>: varsayılan yalıtım modu. SQL standardındaki &quot;Repeatable Read&quot; moduna karşılık gelir.
+  </li>
+  <li><b>committed read</b>:  SQL standardındaki &quot;<b>committed read</b>&quot; moduna karşılık gelir
+  </li>
+</ul>
+
+<p>Bu yalıtım düzeyi, SET TRANSACTION komutuyla belirlenir:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>syntaxe
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SET TRANSACTION</div><div style="margin:0 0 0.5em 0">[READ WRITE | READ ONLY]</div><div style="margin:0 0 0.5em 0">[WAIT|NOWAIT]</div><div style="margin:0 0 0.5em 0">ISOLATION LEVEL [SNAPSHOT | READ COMMITTED]</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>fonctionnement
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">altı çizili anahtar kelimeler varsayılan değerlerdir</div><div style="margin:0 0 0.5em 0">READ WRITE: işlem okuma ve yazma yetkisine sahiptir</div><div style="margin:0 0 0.5em 0">READ ONLY: İşlem yalnızca okuma yapabilir</div><div style="margin:0 0 0.5em 0">WAIT: İki işlem arasında çakışma olması durumunda, işlemini gerçekleştiremeyen işlem, diğer işlemin onaylanmasını bekler. Artık SQL emirleri veremez.</div><div style="margin:0 0 0.5em 0">NOWAIT: İşlemini gerçekleştiremeyen işlem engellenmez. Bir hata mesajı alır ve çalışmaya devam edebilir.</div><div style="margin:0 0 0.5em 0">ISOLATION LEVEL [SNAPSHOT | READ COMMITTED]: yalıtım düzeyi</div></td></tr></table>
+
+<p>Deneyelim. SQL (ADMIN1) düzenleyicisinde şu SQL komutunu girin:</p>
+<p><img src="images/10000000000001EC000000BDD870A5C8.png" width="393" height="151" style="width:10.41cm;height:4.001cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001EC000000BDD870A5C8.png" /></p>
+<p>Gördüğümüz gibi bu komut kabul edilmedi. Nedenini bilmiyoruz... </p>
+<p>IB-Expert, izolasyon modunu başka bir şekilde ayarlamaya olanak tanır. DBACCES(ADMIN1) bağlantısına sağ tıklayıp [Database Registration Info] seçeneğini seçelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A0000015D0BF1E0D0.png" width="253" height="244" style="display:inline-block; margin:4px;width:6.699cm;height:6.459cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A0000015D0BF1E0D0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000026F00000176ABC54C0F.png" width="374" height="225" style="display:inline-block; margin:4px;width:9.89cm;height:5.941cm;" class="odt-zoomable" data-zoom-src="images/100000000000026F00000176ABC54C0F.png" /></td></tr></table>
+
+<p>Sağdaki ekran, [Transactions] seçeneğinin mevcut olduğunu göstermektedir. Bu seçenek, işlemlerin yalıtım düzeyini belirlememizi sağlayacaktır. Burada bunu [snapshot] olarak ayarlıyoruz. Aynı işlemi DBACCES (ADMIN2) bağlantısı için de yapıyoruz.</p>
+<h3 id="732-anlk-goruntu-modu">7.3.2. <span style="color: #4f81bd">Anlık görüntü modu</span></h3>
+<p>Firebird&#x27;ün varsayılan yalıtım modu olan <em>snapshot</em> yalıtım seviyesini inceleyelim. Kullanıcı bir işlem başlattığında, veritabanının bir anlık görüntüsü alınır. Kullanıcı daha sonra bu anlık görüntü üzerinde çalışır. Böylece her kullanıcı kendisine ait veritabanı anlık görüntüsü üzerinde çalışır. Kullanıcı bu görüntüde değişiklik yaparsa, diğer kullanıcılar bu değişiklikleri göremez. Değişiklikleri, değişiklikleri yapan kullanıcı bir COMMIT ile onayladıktan sonra görebilirler.</p>
+<p>İki durum düşünülebilir:</p>
+<ul>
+  <li>bir kullanıcı tabloyu okurken (select), başka bir kullanıcı tabloyu değiştiriyorsa (insert, update, delete)
+  </li>
+  <li>iki kullanıcı da tabloyu aynı anda değiştirmek istiyor
+  </li>
+</ul>
+
+<h4 id="7321-tutarl-okuma-ilkesi">7.3.2.1. <span style="color: #4f81bd">Tutarlı okuma ilkesi</span></h4>
+<p>Aynı <em>TAB</em> tablosu üzerinde çalışan <em>U1</em> ve <em>U2 adlı</em> iki kullanıcı olduğunu varsayalım:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>      --------+----------+--------+-------+----------------------
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>              T1a       T2a      T1b     T2b 
+</code></pre></div>
+<p><em>U1</em> kullanıcısının işlemi, <em>T1a</em> zamanında başlar ve <em>T1b</em> zamanında biter.</p>
+<p><em>U2</em> kullanıcısının işlemi, <em>T2a</em> zamanında başlar ve <em>T2b</em> zamanında sona erer.</p>
+<p><em>U1, T1a</em> zamanında çekilmiş olan <em>TAB’in</em> fotoğrafı üzerinde çalışıyor. <em>T1a</em> ile <em>T1b</em> arasında, <em>TAB&#x27;i</em> düzenliyor. Diğer kullanıcılar bu değişikliklere ancak <em>T1b</em> zamanında, <em>U1&#x27;in</em> bir <em>COMMIT</em> oluşturduğu zaman erişebilecekler.</p>
+<p><em>U2</em>, <em>TAB&#x27;in T2a</em> zamanında çektiği bir fotoğraf üzerinde çalışır; yani <em>U1</em> tarafından kullanılan fotoğrafın aynısıdır (bu arada diğer kullanıcılar orijinali değiştirmediyse). <em>U1</em> kullanıcısının <em>TAB</em> üzerinde yaptığı değişiklikleri &quot;göremiyor&quot;. Bu değişiklikleri ancak <em>T1b</em> zamanında görebilecek.</p>
+<p>Bu durumu [DBACCES] veritabanımız üzerinde örnekleyelim. [ADMIN1] ve [ADMIN2] adlı iki kullanıcının aynı anda çalışmasını sağlayacağız. DBACCES (ADMIN1) bağlantısına geçelim ve ADMIN1&#x27;in SQL düzenleyicisinde aşağıdaki işlemleri yapalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014C000000669F52CCE0.png" width="232" height="71" style="display:inline-block; margin:4px;width:6.151cm;height:1.891cm;" class="odt-zoomable" data-zoom-src="images/100000000000014C000000669F52CCE0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000006A96730CB3.png" width="189" height="85" style="display:inline-block; margin:4px;width:5.001cm;height:2.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000006A96730CB3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B392414DC8.png" width="188" height="143" style="display:inline-block; margin:4px;width:4.971cm;height:3.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B392414DC8.png" /></td></tr></table>
+
+<p>ADMIN1, TA tablosunun 2 numaralı satırını değiştirdi ancak işlemini henüz onaylamadı (COMMIT). Kullanıcı ADMIN2 daha sonra TA tablosunda bir SELECT işlemi gerçekleştirir (ADMIN2&#x27;ten SQL düzenleyicisine geçilir). Örnekteki T2a zamanından önceyiz.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006EEB11B30B.png" width="186" height="88" style="display:inline-block; margin:4px;width:4.93cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006EEB11B30B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E9000000B8DBBAC628.png" width="186" height="147" style="display:inline-block; margin:4px;width:4.93cm;height:3.889cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E9000000B8DBBAC628.png" /></td></tr></table>
+
+<p>ADMIN1&#x27;ten SQL düzenleyicisine geri dönüyoruz; bu düzenleyici ekleneni onaylıyor:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000006CA52AA273.png" width="186" height="87" style="display:inline-block; margin:4px;width:4.911cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000006CA52AA273.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>ADMIN2 dosyasının düzenleyicisi SQL&#x27;e geri dönerek SELECT dosyasını yeniden oluşturmak:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006EEB11B30B.png" width="186" height="88" style="display:inline-block; margin:4px;width:4.93cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006EEB11B30B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E8000000B64E181B3C.png" width="186" height="146" style="display:inline-block; margin:4px;width:4.93cm;height:3.851cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E8000000B64E181B3C.png" /></td></tr></table>
+
+<p>ADMIN2, ADMIN1 tarafından yapılan değişiklikleri görür. Anlık görüntü modunda, bir işlem, diğer işlemler tamamlanana kadar bu işlemler tarafından yapılan değişiklikleri göremez.</p>
+<h4 id="7322-ayn-veritaban-nesnesinin-iki-islem-tarafndan-eszamanl-olarak-degistirilmesi">7.3.2.2. <span style="color: #4f81bd">Aynı veritabanı nesnesinin iki işlem tarafından eşzamanlı olarak değiştirilmesi</span></h4>
+<p>Muhasebe alanından bir örnek verelim: <em>U1</em> ve <em>U2</em> hesaplar üzerinde çalışmaktadır. <em>U1, comptex&#x27;</em>ten S tutarında bir meblağı borç kaydeder ve aynı tutarı <em>comptey</em>&#x27;e alacak olarak kaydeder. Bunu birkaç adımda gerçekleştirecektir: </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>      --------+----------+--------+-------+----------------------
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>              T1a       T1b     T1c      T1d 
+</code></pre></div>
+<p><em>U1</em>, T1a zamanında bir işlem başlatır, T1b zamanında <em>comptex hesabından</em> para çeker, T1c zamanında <em>comptey hesabına</em> para yatırır ve T1d zamanında her iki işlemi de onaylar. Ayrıca, <em>U2&#x27;in</em> de aynı şeyi yapmak istediğini varsayalım; bu hesap, aşağıdaki şemaya göre işlemi <em>T2a</em> zamanında başlatır ve T2d zamanında sonlandırır:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>      --------+----------+----+----+-------+------+-----+-------+---------
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>              T1a       T1b  T2a   T1c     T2b   T1d   T2c    T2d
+</code></pre></div>
+<p><em>T2</em> zamanında, <em>U2</em> için hesap tablosunun bir anlık görüntüsü alınır. Bu görüntü, <em>snapshot</em> ilkesine göre tutarlıdır. U2, <em>comptex</em> ve <em>comptey</em> hesaplarının başlangıç durumunu görür, çünkü U1 henüz işlemlerini onaylamamıştır.</p>
+<p><em>comptex&#x27;in</em> başlangıç bakiyesinin 1000 € olduğunu ve U1 ile U2 kullanıcılarının her birinin bu hesaptan 100 € çekmek istediğini varsayalım. </p>
+<ul>
+  <li>T1b zamanında, U1, <i>comptex&#x27;in </i>bakiyesinden 100 € düşürür ve böylece bakiyesini 90 €&#x27;ya indirir. Bu işlem ancak T1d zamanında onaylanacaktır.
+  </li>
+  <li>T2b zamanında, U2, <i>comptex&#x27;in </i>bakiyesini 1000 € olarak görür (tutarlı okuma ilkesi) ve bu tutarı 100 € azaltarak 90 €&#x27;ya düşürür.
+  </li>
+  <li>Sonuç olarak, her şeyin onaylandığı T2d zamanında, <i>comptex&#x27;</i>in bakiyesi beklenen 80 € yerine 90 € olacaktır.
+  </li>
+</ul>
+
+<p>Bu sorunun çözümü, U1&#x27;in işlemini tamamlamadığı sürece U2&#x27;in <em>comptex&#x27;i</em> değiştirmesini engellemektir. Böylece U2, T1d zamanına kadar bloke edilecektir. <em>snapshot</em> modu bu mekanizmayı sağlar.</p>
+<p>Bunu DBACCES veritabanı ile örneklendirelim. ADMIN1, SQL (ADMIN1) düzenleyicisinde bir işlem başlatır:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E70000006CE91A4566.png" width="163" height="76" style="display:inline-block; margin:4px;width:4.302cm;height:2.011cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E70000006CE91A4566.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000F20000006C08A62D8A.png" width="163" height="73" style="display:inline-block; margin:4px;width:4.3cm;height:1.919cm;" class="odt-zoomable" data-zoom-src="images/10000000000000F20000006C08A62D8A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006800CD4906.png" width="163" height="72" style="display:inline-block; margin:4px;width:4.302cm;height:1.903cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006800CD4906.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA000000B05234A68B.png" width="163" height="122" style="display:inline-block; margin:4px;width:4.307cm;height:3.239cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA000000B05234A68B.png" /></td></tr></table>
+
+<p>Yeni bir işlem başlattığımızdan emin olmak için önce bir COMMIT oluşturduk. Ardından 4 numaralı satırı sildik. İşlem henüz onaylanmadı.</p>
+<p>ADMIN2 ise kendi düzenleyicisi SQL (ADMIN2) içinde bir işlem başlatıyor:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006C61230648.png" width="163" height="75" style="display:inline-block; margin:4px;width:4.304cm;height:1.993cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006C61230648.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000157000000F26D0BA296.png" width="274" height="194" style="display:inline-block; margin:4px;width:7.26cm;height:5.121cm;" class="odt-zoomable" data-zoom-src="images/1000000000000157000000F26D0BA296.png" /></td></tr></table>
+
+<p>Sağdaki ekran, ADMIN2&#x27;in 4 numaralı satırı değiştirmek istediğini göstermektedir. Başka bir kullanıcı bu satırı daha önce değiştirmiş ancak değişikliği henüz onaylamamış olduğu için bunun mümkün olmadığı yanıtı verilmiştir.</p>
+<p>SQL (ADMIN1) düzenleyicisine geri dönüp COMMIT&#x27;i oluşturalım:</p>
+<p><img src="images/10000000000000EA00000068970DFC77.png" width="234" height="104" style="width:6.191cm;height:2.752cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EA00000068970DFC77.png" /></p>
+<p>SQL (ADMIN2) düzenleyicisine geri dönüp UPDATE komutunu tekrar çalıştıralım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A000000664351B1ED.png" width="264" height="82" style="display:inline-block; margin:4px;width:6.99cm;height:2.161cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A000000664351B1ED.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED0000006EB553DEF2.png" width="190" height="88" style="display:inline-block; margin:4px;width:5.02cm;height:2.33cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED0000006EB553DEF2.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000B32400DCFA.png" width="188" height="143" style="display:inline-block; margin:4px;width:4.971cm;height:3.791cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000B32400DCFA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE0000006FAFD9E9F9.png" width="190" height="89" style="display:inline-block; margin:4px;width:5.039cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE0000006FAFD9E9F9.png" /></td></tr></table>
+
+<p>UPDATE işlemi, aşağıdaki SELECT&#x27;te de görüldüğü gibi 4 numaralı satır artık mevcut olmamasına rağmen sorunsuz bir şekilde gerçekleşir. İşte bu anda ADMIN2, söz konusu satırın artık mevcut olmadığını fark eder.</p>
+<h4 id="7323-tekrarlanabilir-okuma-modu">7.3.2.3. <span style="color: #4f81bd">Tekrarlanabilir Okuma Modu</span></h4>
+<p>Şimdi &quot;Repeatable Read&quot; modunu örneklerle açıklayalım. Bu izolasyon seviyesi, &quot;snapshot&quot; modu tarafından sağlanır. Bu mod, bir işlemin veritabanını okurken her zaman aynı sonucu almasını garanti eder.</p>
+<p>Öncelikle, ADMIN2&#x27;in düzenleyicisi olan SQL ile çalışmaya başlayalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E900000067526D557E.png" width="186" height="82" style="display:inline-block; margin:4px;width:4.93cm;height:2.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E900000067526D557E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006DC025DF7D.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006DC025DF7D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000BB05C5D76F.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.805cm;height:4.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000BB05C5D76F.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B000000671BAD6022.png" width="232" height="72" style="display:inline-block; margin:4px;width:6.13cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B000000671BAD6022.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000009668FC9466.png" width="163" height="105" style="display:inline-block; margin:4px;width:4.3cm;height:2.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000009668FC9466.png" /></td></tr></table>
+
+<p>Şimdi SQL düzenleyicisine geçelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000066E59EAE50.png" width="219" height="94" style="display:inline-block; margin:4px;width:5.805cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000066E59EAE50.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006C1936C0FE.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006C1936C0FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000BB8EB368DF.png" width="188" height="150" style="display:inline-block; margin:4px;width:4.971cm;height:3.96cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000BB8EB368DF.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016E0000006C8F3727E0.png" width="219" height="65" style="display:inline-block; margin:4px;width:5.805cm;height:1.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000016E0000006C8F3727E0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017F0000006A898160FA.png" width="230" height="63" style="display:inline-block; margin:4px;width:6.08cm;height:1.679cm;" class="odt-zoomable" data-zoom-src="images/100000000000017F0000006A898160FA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000068A72607CC.png" width="143" height="62" style="display:inline-block; margin:4px;width:3.78cm;height:1.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000068A72607CC.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED000000D5184992A2.png" width="190" height="170" style="display:inline-block; margin:4px;width:5.02cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED000000D5184992A2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006B744A75D9.png" width="186" height="85" style="display:inline-block; margin:4px;width:4.93cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006B744A75D9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>ADMIN1 kullanıcısı iki satır ekledi ve işlemini onayladı. Şimdi SQL (ADMIN2) düzenleyicisine geri dönüp SELECT SUM işlemlerini tekrar yapalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A00000063188CC515.png" width="264" height="79" style="display:inline-block; margin:4px;width:6.99cm;height:2.101cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A00000063188CC515.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000096E214CEAF.png" width="190" height="120" style="display:inline-block; margin:4px;width:5.039cm;height:3.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000096E214CEAF.png" /></td></tr></table>
+
+<p>Görüldüğü üzere, ADMIN2, ADMIN1&#x27;teki satır eklemelerini görmüyor; oysa bu eklemeler bir COMMIT tarafından onaylanmıştı. SELECT SUM, eklemelerden önceki ile aynı sonucu veriyor. Bu, Repeatable Read ilkesidir.</p>
+<p>Şimdi, yine SQL (ADMIN2) içinde, işlemi bir COMMIT ile onaylayalım ve ardından SELECT SUM komutlarını tekrar çalıştıralım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB0000006FF3AD4208.png" width="188" height="89" style="display:inline-block; margin:4px;width:4.971cm;height:2.35cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB0000006FF3AD4208.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B00000068F5D7B36D.png" width="265" height="83" style="display:inline-block; margin:4px;width:7.01cm;height:2.2cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B00000068F5D7B36D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB00000093506B2531.png" width="193" height="121" style="display:inline-block; margin:4px;width:5.108cm;height:3.194cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB00000093506B2531.png" /></td></tr></table>
+
+<p>ADMIN1 tarafından eklenen satırlar artık dikkate alınmaktadır.</p>
+<h3 id="733-committed-read-modu">7.3.3. <span style="color: #4f81bd">Committed Read modu</span></h3>
+<p>Şimdi &quot;Committed Read&quot; modunu inceleyelim. Bu yalıtım düzeyi, &quot;Repeatable Read&quot; hariç olmak üzere <em>snapshot&#x27;inkine</em> benzerdir.</p>
+<p>Öncelikle, her iki bağlantının işlem yalıtım düzeyini değiştiriyoruz. </p>
+<ul>
+  <li>ADMIN1 ve ADMIN2 kullanıcılarının bağlantısını kesiyoruz
+  </li>
+  <li>İşlemlerinin yalıtım düzeyini değiştiriyoruz
+  </li>
+</ul>
+
+<p><img src="images/1000000000000281000001816F7FD83A.png" width="513" height="308" style="width:13.57cm;height:8.149cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000281000001816F7FD83A.png" /></p>
+<ul>
+  <li>ADMIN1 ve ADMIN2 kullanıcılarını yeniden bağlayalım
+  </li>
+</ul>
+
+<p>Şimdi, &quot;Repeatable Read&quot;i gösteren önceki örneği tekrar ele alalım ve artık aynı davranışın görülmediğini gösterelim. Öncelikle, ADMIN2&#x27;in düzenleyicisi olan SQL ile çalışmaya başlayalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E900000067526D557E.png" width="186" height="82" style="display:inline-block; margin:4px;width:4.93cm;height:2.18cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E900000067526D557E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006DC025DF7D.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.311cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006DC025DF7D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC000000BB05C5D76F.png" width="219" height="174" style="display:inline-block; margin:4px;width:5.805cm;height:4.598cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000BB05C5D76F.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014B000000671BAD6022.png" width="232" height="72" style="display:inline-block; margin:4px;width:6.13cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/100000000000014B000000671BAD6022.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E80000009668FC9466.png" width="163" height="105" style="display:inline-block; margin:4px;width:4.3cm;height:2.78cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E80000009668FC9466.png" /></td></tr></table>
+
+<p>Şimdi SQL düzenleyicisine geçelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000066E59EAE50.png" width="219" height="94" style="display:inline-block; margin:4px;width:5.805cm;height:2.487cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000066E59EAE50.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EA0000006C1936C0FE.png" width="187" height="87" style="display:inline-block; margin:4px;width:4.949cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EA0000006C1936C0FE.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EB000000BB8EB368DF.png" width="188" height="150" style="display:inline-block; margin:4px;width:4.971cm;height:3.96cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EB000000BB8EB368DF.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016E0000006C8F3727E0.png" width="219" height="65" style="display:inline-block; margin:4px;width:5.805cm;height:1.709cm;" class="odt-zoomable" data-zoom-src="images/100000000000016E0000006C8F3727E0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017F0000006A898160FA.png" width="230" height="63" style="display:inline-block; margin:4px;width:6.08cm;height:1.679cm;" class="odt-zoomable" data-zoom-src="images/100000000000017F0000006A898160FA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EE00000068A72607CC.png" width="143" height="62" style="display:inline-block; margin:4px;width:3.78cm;height:1.649cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EE00000068A72607CC.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000ED000000D5184992A2.png" width="190" height="170" style="display:inline-block; margin:4px;width:5.02cm;height:4.51cm;" class="odt-zoomable" data-zoom-src="images/10000000000000ED000000D5184992A2.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E90000006B744A75D9.png" width="186" height="85" style="display:inline-block; margin:4px;width:4.93cm;height:2.26cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E90000006B744A75D9.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>ADMIN1 kullanıcısı iki satır ekledi ve işlemini onayladı. Şimdi SQL (ADMIN2) düzenleyicisine geri dönüp SELECT SUM işlemlerini tekrar yapalım:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014A00000063188CC515.png" width="264" height="79" style="display:inline-block; margin:4px;width:6.99cm;height:2.101cm;" class="odt-zoomable" data-zoom-src="images/100000000000014A00000063188CC515.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000EC0000009308CA65D3.png" width="189" height="118" style="display:inline-block; margin:4px;width:5.001cm;height:3.11cm;" class="odt-zoomable" data-zoom-src="images/10000000000000EC0000009308CA65D3.png" /></td></tr></table>
+
+<p>SELECT ve SUM, ADMIN1 tarafından yapılan eklemelerden önceki sonuçlarla aynı sonucu vermiyor. Bu, <strong>snapshot</strong> ve <strong>read committed</strong> modları arasındaki farktır.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        <strong>Serge Tahé</strong> tarafından yazılan bu kurs-eğitim kılavuzu,
+        <em>Creative Commons Atıf – Ticari Olmayan Kullanım –
+        Aynı Lisansla Paylaş 3.0 Değiştirilmemiş</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
